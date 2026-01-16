@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Growthify Services - Driving Digital Growth. Launching soon." />
+    <meta name="keywords" content="IT Services, Digital Marketing, Software Development" />
+    <title>Growthify Services - Coming Soon</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ================= ROOT COLORS ================= */
+        :root {
+            --primary-color: #E6D5C3;
+            --secondary-color: #B8AFA6;
+            --text-primary: #F5F5F5;
+            --text-muted: #9A9A9A;
+            --bg-dark: #121212;
+            --overlay-color: rgba(230, 213, 195, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* ================= BACKGROUND ================= */
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 20% 40%, rgba(230, 213, 195, 0.10) 0%, transparent 55%),
+                radial-gradient(circle at 80% 80%, rgba(230, 213, 195, 0.06) 0%, transparent 60%),
+                var(--bg-dark);
+        }
+
+        .noise {
+            position: fixed;
+            inset: 0;
+            opacity: 0.03;
+            z-index: 1;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ================= LAYOUT ================= */
+        .container {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        header {
+            text-align: center;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.15em;
+            font-size: 1.75rem;
+        }
+
+        main {
+            text-align: center;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .coming-soon {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .tagline {
+            margin: 1.5rem 0 3rem;
+            color: var(--primary-color);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            animation: fadeInUp 1s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        .description {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: auto;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.9s forwards;
+            opacity: 0;
+        }
+
+        /* ================= COUNTDOWN ================= */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 4rem 0;
+            animation: fadeInUp 1s ease 1.2s forwards;
+            opacity: 0;
+        }
+
+        .countdown-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+        }
+
+        .countdown-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+        }
+
+        .separator {
+            width: 60px;
+            height: 1px;
+            margin: 3rem auto;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+
+        /* ================= FORM ================= */
+        .form-wrapper {
+            max-width: 450px;
+            margin: auto;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+        }
+
+        input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1rem 0;
+            color: white;
+            outline: none;
+        }
+
+        button {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            letter-spacing: 0.15em;
+            cursor: pointer;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            text-align: center;
+            animation: fadeIn 1s ease 1.5s forwards;
+            opacity: 0;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links a {
+            color: var(--text-muted);
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        /* ================= ANIMATIONS ================= */
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 768px) {
+            .countdown { gap: 1.5rem; }
+            .countdown-value { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="noise"></div>
+
+<div class="container">
+
+    <header>
+        <div class="logo">GROWTHIFY</div>
+    </header>
+
+    <main>
+        <h1 class="coming-soon">COMING SOON</h1>
+        <p class="tagline">Driving Digital Growth</p>
+        <p class="description">
+            We are building something powerful — innovative IT services,
+            digital marketing excellence, and scalable software solutions.
+        </p>
+
+        <div class="countdown">
+            <div><span class="countdown-value" id="days">00</span><br><span class="countdown-label">DAYS</span></div>
+            <div><span class="countdown-value" id="hours">00</span><br><span class="countdown-label">HOURS</span></div>
+            <div><span class="countdown-value" id="minutes">00</span><br><span class="countdown-label">MIN</span></div>
+            <div><span class="countdown-value" id="seconds">00</span><br><span class="countdown-label">SEC</span></div>
+        </div>
+
+        <div class="separator"></div>
+
+        <form class="form-wrapper">
+            <input type="email" placeholder="Your email address" required>
+            <button>SUBSCRIBE</button>
+        </form>
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/growthifyservices.in/"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/918989282885"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p class="copyright">© 2026 Growthify Services</p>
+    </footer>
+
+</div>
+
+<script>
+    const launch = new Date(Date.now() + 30*24*60*60*1000).getTime();
+    setInterval(() => {
+        const now = new Date().getTime();
+        const d = launch - now;
+        if (d < 0) return;
+        document.getElementById("days").innerText = Math.floor(d/(1000*60*60*24));
+        document.getElementById("hours").innerText = Math.floor((d/(1000*60*60))%24);
+        document.getElementById("minutes").innerText = Math.floor((d/(1000*60))%60);
+        document.getElementById("seconds").innerText = Math.floor((d/1000)%60);
+    }, 1000);
+</script>
+
+</body>
+</html>
